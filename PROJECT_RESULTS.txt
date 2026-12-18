@@ -1,0 +1,20 @@
+Project execution summary\n\n{
+  "raw_shape": [
+    43,
+    5
+  ],
+  "raw_missing": {
+    "Name": 0,
+    "Age": 4,
+    "Salary": 7,
+    "Join_Date": 0,
+    "Department": 0
+  },
+  "raw_exact_duplicates": 1,
+  "cleaned_shape": [
+    39,
+    7
+  ],
+  "cleaned_missing_total": 0,
+  "cleaned_exact_duplicates": 0
+}
