@@ -11,39 +11,48 @@ This project demonstrates an end-to-end data cleaning and visualization workflow
 - Seaborn
 - Jupyter Notebook
 
-## Project workflow
-1. Load and inspect the CSV dataset.
+## Workflow
+1. Load and inspect the employee CSV dataset.
 2. Identify missing values.
 3. Impute missing Age values using the median and Salary values using the mean.
 4. Standardize text fields and remove exact duplicate rows.
-5. Detect and filter Salary outliers using the IQR method.
+5. Detect salary outliers using the 1.5 × IQR rule and filter them as shown in the tutorial.
 6. Convert Join_Date to datetime.
 7. One-hot encode Department.
 8. Export the cleaned dataset.
 9. Visualize department distribution, salary distribution, and Age vs Salary.
 
-## Folder structure
+## Results
+- Original dataset: 43 rows and 5 columns.
+- Missing values: 4 in Age and 7 in Salary (11 total).
+- Exact duplicate rows removed: 1.
+- Salary outliers identified and filtered: 3.
+- Final cleaned dataset: 39 rows and 7 columns.
+- Missing values after cleaning: 0.
+- Exact duplicates after cleaning: 0.
+
+## Repository contents
 ```text
-Thiranex_Data_Cleaning_Project/
+Thiranex-Data-Cleaning-Visualization/
 ├── Data_Cleaning_Visualization.ipynb
 ├── README.md
-├── data/
-│   ├── sample_data_cleaning_project.csv
-│   └── cleaned_data.csv
-└── visualizations/
-    ├── department_distribution.png
-    ├── salary_distribution.png
-    └── age_vs_salary.png
+├── PROJECT_RESULTS.txt
+├── sample_data_cleaning_project.csv
+├── cleaned_data.csv
+├── department_distribution.png
+├── salary_distribution.png
+└── age_vs_salary.png
 ```
 
 ## How to run
-1. Install dependencies:
-   `pip install pandas numpy matplotlib seaborn jupyter`
-2. Open the project folder in Jupyter Notebook.
-3. Open `Data_Cleaning_Visualization.ipynb`.
-4. Run all cells from top to bottom.
+Install the dependencies:
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+```
 
-## Notes
-- The raw dataset is preserved unchanged.
-- Duplicate removal is based on exact duplicate rows, not name alone.
-- Outliers flagged by IQR are removed to follow the supplied tutorial. In real projects, unusual values should be validated with domain knowledge before removal.
+Open `Data_Cleaning_Visualization.ipynb` in Jupyter Notebook and run all cells from top to bottom. The notebook reads the original CSV and writes the cleaned CSV and chart images in the same project folder.
+
+## Data handling notes
+- The original CSV is retained unchanged.
+- Duplicate removal is based on exact duplicate rows, not on Name alone, because different records can share the same name.
+- The IQR method is used to flag and filter unusual salary values to match the supplied tutorial. In a real-world analysis, flagged records should be validated with business/domain context before removal.
